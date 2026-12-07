@@ -207,5 +207,16 @@
 </dialog>
 
 <script src="app.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('MonSuivi : application prête'))
+      .catch(error => console.error('Erreur Service Worker :', error));
+  });
+}
+</script>
+
 </body>
 </html>
